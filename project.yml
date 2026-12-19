@@ -1,54 +1,44 @@
-name: MorozPROXY
-options:
-  bundleIdPrefix: com.morozproxy
-  deploymentTarget:
-    iOS: "16.0"
+name: Build MorozPROXY Unsigned IPA
+on: [push, workflow_dispatch]
 
-packages:
-  VLESSKit:
-    url: https://github.com/illiasab/VLESSKit.git
-    from: "0.2.0"
+jobs:
+  build:
+    runs-on: macos-14
 
-targets:
-  MorozPROXY:
-    type: application
-    platform: iOS
-    sources:
-      - path: ContentView.swift
-      - path: DelayTester.swift
-      - path: MorozPROXYApp.swift
-      - path: Assets.xcassets
-      - path: Info.plist
-        buildPhase: none
-    dependencies:
-      - package: VLESSKit
-      - target: MorozPROXYTunnel
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.morozproxy.app
-        INFOPLIST_FILE: Info.plist
-        SDKROOT: iphoneos
-        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
-        CODE_SIGNING_ALLOWED: NO
-        CODE_SIGNING_REQUIRED: NO
-        CODE_SIGN_IDENTITY: ""
-        GENERATE_INFOPLIST_FILE: NO
+    steps:
+      - uses: actions/checkout@v4
 
-  MorozPROXYTunnel:
-    type: app-extension
-    platform: iOS
-    sources:
-      - path: MorozPROXYTunnel
-    dependencies:
-      - package: VLESSKit
-        product: VLESSKitTunnel
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.morozproxy.app.tunnel
-        INFOPLIST_FILE: MorozPROXYTunnel/Info.plist
-        SDKROOT: iphoneos
-        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
-        CODE_SIGNING_ALLOWED: NO
-        CODE_SIGNING_REQUIRED: NO
-        CODE_SIGN_IDENTITY: ""
-        GENERATE_INFOPLIST_FILE: NO
+      - name: Select Xcode 16
+        run: sudo xcode-select -s /Applications/Xcode_16.app/Contents/Developer
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Archive unsigned
+        run: |
+          xcodebuild -project MorozPROXY.xcodeproj \
+            -scheme MorozPROXY \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/MorozPROXY.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            archive
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$RUNNER_TEMP/MorozPROXY.xcarchive/Products/Applications/MorozPROXY.app" \
+                "$RUNNER_TEMP/ipa/Payload/"
+          cd "$RUNNER_TEMP/ipa"
+          zip -qry "$RUNNER_TEMP/MorozPROXY-unsigned.ipa" Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MorozPROXY-unsigned-ipa
+          path: ${{ runner.temp }}/MorozPROXY-unsigned.ipa
