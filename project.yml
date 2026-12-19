@@ -3,7 +3,6 @@ options:
   bundleIdPrefix: com.morozproxy
   deploymentTarget:
     iOS: "16.0"
-  xcodeVersion: "16.0"
 
 packages:
   VLESSKit:
@@ -28,6 +27,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.morozproxy.app
         INFOPLIST_FILE: Info.plist
+        SDKROOT: iphoneos
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGNING_REQUIRED: NO
         CODE_SIGN_IDENTITY: ""
@@ -45,6 +46,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.morozproxy.app.tunnel
         INFOPLIST_FILE: MorozPROXYTunnel/Info.plist
+        SDKROOT: iphoneos
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGNING_REQUIRED: NO
         CODE_SIGN_IDENTITY: ""
