@@ -9,10 +9,10 @@ enum DelayTester {
         guard let link = ProxyLink(proxyLink) else { return -1 }
         return await Task.detached {
             do {
-                let ms = try XrayCore.measureDelay(link)
-                return ms > 0 ? ms : -1
+                let ms: Int = try XrayCore.measureDelay(link)
+                return ms > 0 ? Int64(ms) : Int64(-1)
             } catch {
-                return -1
+                return Int64(-1)
             }
         }.value
     }
