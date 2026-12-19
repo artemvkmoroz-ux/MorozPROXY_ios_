@@ -22,6 +22,8 @@ targets:
         buildPhase: none
     dependencies:
       - package: VLESSKit
+        product: VLESSKitTunnel
+      - package: VLESSKit
       - target: MorozPROXYTunnel
     settings:
       base:
