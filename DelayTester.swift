@@ -1,5 +1,6 @@
 import Foundation
 import VLESSKit
+import VLESSKitTunnel
 
 enum DelayTester {
     static let testURL = "https://www.gstatic.com/generate_204"
