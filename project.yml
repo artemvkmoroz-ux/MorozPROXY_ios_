@@ -1,0 +1,46 @@
+name: MorozPROXY
+options:
+  bundleIdPrefix: com.morozproxy
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+
+packages:
+  VLESSKit:
+    url: https://github.com/starxv/VLESSKit
+    from: 1.0.0
+
+targets:
+  MorozPROXY:
+    type: application
+    platform: iOS
+    sources:
+      - path: MorozPROXY
+    dependencies:
+      - package: VLESSKit
+      - target: MorozPROXYTunnel
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.morozproxy.app
+        INFOPLIST_FILE: MorozPROXY/Info.plist
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        GENERATE_INFOPLIST_FILE: NO
+
+  MorozPROXYTunnel:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: MorozPROXYTunnel
+    dependencies:
+      - package: VLESSKit
+        product: VLESSKitTunnel
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.morozproxy.app.tunnel
+        INFOPLIST_FILE: MorozPROXYTunnel/Info.plist
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        GENERATE_INFOPLIST_FILE: NO
