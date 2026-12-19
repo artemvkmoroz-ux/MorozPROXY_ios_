@@ -15,14 +15,19 @@ targets:
     type: application
     platform: iOS
     sources:
-      - path: MorozPROXY
+      - path: ContentView.swift
+      - path: DelayTester.swift
+      - path: MorozPROXYApp.swift
+      - path: Assets.xcassets
+      - path: Info.plist
+        buildPhase: none
     dependencies:
       - package: VLESSKit
       - target: MorozPROXYTunnel
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.morozproxy.app
-        INFOPLIST_FILE: MorozPROXY/Info.plist
+        INFOPLIST_FILE: Info.plist
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGNING_REQUIRED: NO
         CODE_SIGN_IDENTITY: ""
