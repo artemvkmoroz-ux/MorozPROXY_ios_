@@ -7,8 +7,8 @@ options:
 
 packages:
   VLESSKit:
-    url: https://github.com/starxv/VLESSKit
-    from: 1.0.0
+    url: https://github.com/illiasab/VLESSKit.git
+    from: "0.2.0"
 
 targets:
   MorozPROXY:
